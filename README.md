@@ -91,9 +91,11 @@ Create a comprehensive, interconnected scaffolded documentation system that help
 
 [⬆ Back to top](#table-of-contents)
 
-- **Node.js** >= 20.0.0
+- **Node.js** >= 22.12.0
 
 > **Upgrading from 1.x?** Version 2.0.0+ requires Node.js 20 or higher. Node 18 reached end-of-life in April 2025. If you need to stay on Node 18, pin to `claude-conductor@2.1.x`.
+>
+> **Still on Node 20?** Version 3.0.0+ requires Node.js 22.12 or higher. Node 20 reached end-of-life in April 2026. If you need to stay on Node 20, pin to `claude-conductor@2.2.x`.
 
 ## Quick Start
 

@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - 2026-12-24
+
+### Changed
+- **BREAKING**: Minimum Node.js version raised from 20.0.0 to 22.12.0 (Node 20 reached end-of-life in April 2026). To stay on Node 20, pin to `claude-conductor@2.2.x`
+- Updated all dependencies to their latest releases: chalk 6.0.1, commander 15.1.0, fs-extra 11.4.1, glob 15.0.10, ESLint 10.17.0, Jest 30.5.2, lint-staged 16.4.0, Prettier 3.10.3
+- CI test matrix is now Node 22 and 24
+
+### Security
+- Refreshed the lockfile and added a `glob` override, clearing all open advisories for cross-spawn, glob, minimatch and brace-expansion (`npm audit` reports 0 vulnerabilities)
+
 ## [2.1.0] - 2026-02-28
 
 ### Added

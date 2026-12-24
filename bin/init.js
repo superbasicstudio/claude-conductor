@@ -4,7 +4,7 @@ const { Command } = require("commander");
 const fs = require("fs-extra");
 const path = require("path");
 const { glob } = require("glob");
-const chalk = require("chalk");
+const chalk = require("chalk").default;
 const readline = require("readline");
 
 // Read version from package.json

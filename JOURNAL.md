@@ -1,5 +1,16 @@
 # Engineering Journal
 
+## 2026-12-24 (v3.0.0)
+
+### Dependency Refresh to Latest and Node.js 22.12 Minimum
+- **What**: Updated every direct dependency to its newest release: chalk 4.1.2 → 6.0.1, commander 14.0.3 → 15.1.0, fs-extra 11.3.4 → 11.4.1, glob 10.5.0 → 15.0.10, eslint and @eslint/js 9.39.4 → 10.x, globals 17.4.0 → 17.15.1, jest 29.7.0 → 30.5.2, lint-staged 15.5.2 → 16.4.0, prettier 3.8.1 → 3.10.3. Raised minimum Node.js from >=20.0.0 to >=22.12.0
+- **Why**: Lockfile had not been refreshed since May 2026; 22 Dependabot alerts open (cross-spawn, glob, minimatch, brace-expansion), 10 packages flagged by npm audit
+- **How**: Bumped exact pins, ran npm audit fix for transitive packages, added a `glob: $glob` override so Jest's nested glob 10/13 copies resolve to the patched 15.0.10. chalk 6 and commander 15 are ESM-only, so `bin/init.js` now loads chalk via `require("chalk").default` (Node's built-in require of ES modules, available from 22.12). CI matrix reduced to Node 22/24
+- **Issues**: Jest's module runtime cannot require ESM-only packages below Node 24.9, so the "dependencies should load" test now loads them in a real Node process. lint-staged 17.7.1 needs Node >=22.22.1 and `engine-strict=true` refuses it on Node 22.22.0, so lint-staged stays at 16.4.0
+- **Result**: 0 vulnerabilities in npm audit, `npm outdated` reports nothing, 89/89 tests pass, lint and format checks clean
+
+---
+
 ## 2026-03-31 (v2.2.0)
 
 ### Security Hardening and CVE Patching

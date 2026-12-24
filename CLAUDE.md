@@ -159,7 +159,7 @@ For AI behavior management, see [Claude Anchor](https://github.com/superbasicstu
 
 ## Current State
 - [x] CONDUCTOR.md template complete
-- [x] CI pipeline (GitHub Actions, Node 20/22/24)
+- [x] CI pipeline (GitHub Actions, Node 22/24)
 - [x] Code quality tooling (ESLint, Prettier, Husky, lint-staged)
 - [x] Automated dependency updates (Dependabot, daily)
 - [x] Security audit and .gitignore hardening
@@ -173,6 +173,7 @@ For AI behavior management, see [Claude Anchor](https://github.com/superbasicstu
 - [ ] Error tracking implementation
 
 ## Version History
+- **v3.0.0** - Node.js minimum raised to >=22.12.0, all dependencies updated to latest (chalk 6, commander 15, glob 15, ESLint 10, Jest 30), 0 audit vulnerabilities
 - **v2.2.0** - Node.js minimum raised to >=20.0.0, security hardening, pinned deps, CVE fixes, 89-test suite
 - **v2.1.0** - ESLint, Prettier, Husky, GitHub Actions CI, Dependabot
 - **v2.0.1** - Hardened .gitignore, removed example PII, repo cleanup

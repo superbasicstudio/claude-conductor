@@ -798,9 +798,9 @@ describe("Claude Conductor CLI", () => {
       }
     });
 
-    test("engines field should require Node >= 20", () => {
+    test("engines field should require Node >= 22.12", () => {
       expect(pkg.engines).toBeDefined();
-      expect(pkg.engines.node).toMatch(/>=\s*20/);
+      expect(pkg.engines.node).toMatch(/>=\s*22\.12/);
     });
 
     test("dependencies should use exact versions (no ^ or ~)", () => {
@@ -876,7 +876,7 @@ describe("Claude Conductor CLI", () => {
   // =========================================================================
 
   describe("CI configuration", () => {
-    test("CI workflow should test on Node 20+ only", () => {
+    test("CI workflow should test on Node 22+ only", () => {
       const ci = fs.readFileSync(
         path.join(__dirname, "..", ".github", "workflows", "ci.yml"),
         "utf8"
@@ -884,8 +884,9 @@ describe("Claude Conductor CLI", () => {
       expect(ci).toContain("node-version:");
       expect(ci).not.toMatch(/node-version:.*\b16\b/);
       expect(ci).not.toMatch(/node-version:.*\b18\b/);
-      expect(ci).toContain("20");
+      expect(ci).not.toMatch(/node-version:.*\b20\b/);
       expect(ci).toContain("22");
+      expect(ci).toContain("24");
     });
 
     test("CI workflow should include security audit job", () => {
@@ -1031,10 +1032,16 @@ describe("Claude Conductor CLI", () => {
 
   describe("Node.js compatibility", () => {
     test("all production dependencies should load without errors", () => {
-      expect(() => require("chalk")).not.toThrow();
-      expect(() => require("commander")).not.toThrow();
-      expect(() => require("fs-extra")).not.toThrow();
-      expect(() => require("glob")).not.toThrow();
+      // chalk and commander are ESM-only, so load them in a real Node process
+      // (as the CLI does) rather than through Jest's own module runtime.
+      for (const dep of ["chalk", "commander", "fs-extra", "glob"]) {
+        expect(() =>
+          execSync(`node -e "require('${dep}')"`, {
+            cwd: path.join(__dirname, ".."),
+            stdio: "pipe",
+          })
+        ).not.toThrow();
+      }
     });
 
     test("CLI entry point should be parseable without syntax errors", () => {
